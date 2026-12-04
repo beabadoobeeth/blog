@@ -1,0 +1,68 @@
+media:
+  input: images
+  output: /images
+content:
+  - name: posts
+    label: Stories
+    type: file
+    path: data/posts.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: cat
+        label: Section
+        type: select
+        options:
+          values: [stories, travel, hiking, food, hobbies]
+      - name: date
+        label: Date
+        type: date
+      - name: image
+        label: Photo
+        type: image
+      - name: text
+        label: Story
+        type: text
+  - name: site
+    label: Bucket list
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: bucket
+        label: Bucket list
+        type: object
+        list: true
+        fields:
+          - name: t
+            label: Item
+            type: string
+          - name: d
+            label: Done
+            type: boolean
+  - name: about
+    label: About Me
+    type: file
+    path: data/about.json
+    format: json
+    fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: photo
+        label: Photo
+        type: image
+      - name: sections
+        label: Sections
+        type: object
+        list: true
+        fields:
+          - name: heading
+            label: Section heading
+            type: string
+          - name: text
+            label: Text
+            type: text
