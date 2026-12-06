@@ -25,7 +25,7 @@ background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.62)),url(images/hero.jpg) 
 .hero h1{font-size:clamp(46px,11vw,150px);font-weight:700;letter-spacing:-.01em}
 .hero .by{font-weight:700;margin:26px 0 12px;font-size:20px}
 .hero p{max-width:900px;margin:0 auto 14px}
-.hero p em{color:var(--gold);font-style:normal}
+.hero p em{font-style:normal}
 .light{background:#f5f5f5;color:var(--navy);padding:90px clamp(18px,6vw,90px)}
 .light h2{text-align:center;font-size:clamp(34px,5vw,54px);margin-bottom:56px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:36px;max-width:1200px;margin:0 auto}
@@ -58,6 +58,8 @@ input,textarea{background:#111;color:#fff;border:1px solid #444;padding:12px;fon
 .now{max-width:760px;margin:0 auto 22px;color:var(--gold);border:1px solid var(--gold);border-radius:40px;padding:6px 22px;font-size:18px}.now strong{font-family:"Caudex",serif}.bucket{max-width:900px;margin:0 auto;padding:90px clamp(18px,6vw,90px) 10px}.bucket h2{font-size:clamp(34px,4.5vw,54px)}.bucket ul{list-style:none;margin:0;padding:0}.bucket li{padding:12px 0;border-bottom:1px solid #2a2a2a;font-size:21px}.bucket li span[aria-hidden]{color:var(--gold);margin-right:10px}.bucket li.done{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--gold)}.sr{position:absolute;left:-9999px}
 .page.center{text-align:center}.hub p{color:var(--mute)}.hub{margin-top:10px}.sub{font-size:30px;margin:56px 0 14px}.page.center .btn{justify-self:center}
 .ab-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,60px);align-items:start;margin-bottom:10px}.about-page p{max-width:68ch}.about-page .ab-top h2{margin-bottom:18px}@media(max-width:760px){.ab-top{grid-template-columns:1fr}}
+.post p{font-size:17px}.post h3 a{text-decoration:none}.post h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}.post .thumb{width:100%;max-height:260px;object-fit:cover;border-radius:4px;margin:10px 0}.post .more{margin-top:10px;font-size:16px}
+.story{max-width:760px}.story small{color:var(--gold)}.story h2{font-size:clamp(32px,5vw,52px);margin:6px 0 26px}.back{display:inline-block;margin-bottom:26px;text-decoration:none;border-bottom:1px solid var(--gold);font-size:16px}.story .body p{font-size:17px;line-height:1.8;margin:0 0 1.35em;max-width:none;color:#e9e7de}.gallery{display:grid;gap:32px;margin-top:36px}.gallery figure{margin:0}.gallery img{width:100%;display:block;border-radius:4px}.gallery figcaption{font-size:15px;line-height:1.6;color:var(--mute);margin-top:8px}
 .latest{max-width:1100px;margin:0 auto;padding:30px clamp(18px,6vw,90px) 20px}.latest h2{font-size:clamp(34px,4.5vw,54px);margin-bottom:26px}.more{display:inline-block;margin-top:26px;border-bottom:1px solid var(--gold);text-decoration:none}.home-end .page{padding-top:70px;min-height:0}
 footer{text-align:center;color:var(--mute);padding:36px 18px;border-top:1px solid #222;font-size:16px}
 @media(max-width:760px){.about{grid-template-columns:1fr}nav a.talk{padding:2px 14px}}
@@ -66,7 +68,7 @@ footer{text-align:center;color:var(--mute);padding:36px 18px;border-top:1px soli
 </head>
 <body>
 <nav aria-label="Main">
-<a class="logo" href="#home" aria-label="Home">JS</a>
+<a class="logo" href="#home" aria-label="Home">JMR</a>
 <a href="#home" data-v="home">Home</a><a href="#about" data-v="about">About Me</a><a href="#stories" data-v="stories">Stories</a><a class="talk" href="#contact">Let’s Talk</a>
 </nav>
 <main id="app"></main>
@@ -87,7 +89,13 @@ var LABEL={stories:"Stories",travel:"Travel",hiking:"Hikes",food:"Food",hobbies:
 var app=document.getElementById("app");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(d){return /^\d{4}-\d\d-\d\d/.test(d)?new Date(d.slice(0,10)+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):d}
-function postHTML(p){var ps=String(p.text||"").split(/\n\s*\n/).filter(Boolean);var rest=ps.slice(1);return '<article class="post"><small>'+esc(LABEL[p.cat]||p.cat||"")+' · '+esc(fmt(p.date||""))+'</small><h3>'+esc(p.title)+'</h3>'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+(ps[0]?'<p>'+esc(ps[0])+'</p>':'')+(rest.length?'<details><summary>Read more</summary>'+rest.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</details>':'')+'</article>'}
+function slug(t){return String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"story"}
+function snip(t){t=String(t||"");if(t.length<=220)return t;var c=t.slice(0,220);return c.slice(0,c.lastIndexOf(" ")).replace(/[,.;:\s]+$/,"")+"\u2026"}
+function pics(p){var a=[];if(p.image)a.push({src:p.image,caption:""});(p.photos||[]).forEach(function(x){if(x&&x.src)a.push(x)});return a}
+function paras2(t){return String(t||"").split(/\n\s*\n/).filter(Boolean)}
+function postHTML(p){var ps=paras2(p.text),pc=pics(p),u="#story-"+slug(p.title);return '<article class="post"><small>'+esc(LABEL[p.cat]||p.cat||"")+' \u00b7 '+esc(fmt(p.date||""))+'</small><h3><a href="'+u+'">'+esc(p.title)+'</a></h3>'+(pc.length?'<a href="'+u+'"><img class="thumb" src="'+esc(pc[0].src)+'" alt="" loading="lazy"></a>':'')+(ps[0]?'<p>'+esc(snip(ps[0]))+'</p>':'')+'<a class="more" href="'+u+'">Read story</a></article>'}
+function storyView(p){var pc=pics(p);return '<section class="page story"><a class="back" href="#stories">\u2190 Back to stories</a><small>'+esc(LABEL[p.cat]||p.cat||"")+' \u00b7 '+esc(fmt(p.date||""))+'</small><h2>'+esc(p.title)+'</h2><div class="body">'+paras2(p.text).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>'+(pc.length?'<div class="gallery">'+pc.map(function(x){return '<figure><img src="'+esc(x.src)+'" alt="'+esc(x.caption||p.title)+'" loading="lazy">'+(x.caption?'<figcaption>'+esc(x.caption)+'</figcaption>':'')+'</figure>'}).join('')+'</div>':'')+'</section>'}
+var LOADED=false;
 function list(cats,filter,n){
  var r=POSTS.slice().sort(function(a,b){return /^\d{4}-/.test(a.date)&&/^\d{4}-/.test(b.date)?String(b.date).localeCompare(String(a.date)):0}).filter(function(p){return cats.indexOf(p.cat)>-1&&(!filter||filter==="all"||p.cat===filter)});
  if(n)r=r.slice(0,n);
@@ -120,15 +128,15 @@ hobbies:function(){return cat(["hobbies"],"Hobbies","What I’m into these days.
 contact:function(){return '<section class="page center"><h2>Get in Touch</h2><p class="lede" style="margin-inline:auto">Say hi, share a trail or a food spot I should try, or just tell me what you’re up to.</p><form id="cf" style="margin:0 auto"><input name="name" aria-label="Your name" placeholder="Your name" required><input name="email" aria-label="Your email" type="email" placeholder="Your email" required><textarea name="message" aria-label="Message" rows="5" placeholder="Your message" required></textarea><input type="checkbox" name="botcheck" tabindex="-1" style="display:none" aria-hidden="true"><button class="btn" type="submit">Send message</button><p id="cs" class="lede" role="status" style="margin:0 auto"></p></form></section>'}
 };
 function route(keep){
- var v=(location.hash||"#home").slice(1);if(!VIEWS[v])v="home";
- app.innerHTML=VIEWS[v]();var cf=app.querySelector("#cf");if(cf)cf.onsubmit=send;if(!keep)window.scrollTo(0,0);
- document.querySelectorAll("nav a[data-v]").forEach(function(a){a.classList.toggle("on",a.dataset.v===v||(a.dataset.v==="stories"&&!!{travel:1,hiking:1,food:1,hobbies:1}[v]))});
- document.title=(v==="home"?"":LABEL[v]?LABEL[v]+" · ":v==="about"?"About Me · ":"Get in Touch · ")+"the life of beabadoobeeth";
+ var v=(location.hash||"#home").slice(1),sp,isS=v.indexOf("story-")===0;if(isS){sp=POSTS.filter(function(p){return"story-"+slug(p.title)===v})[0]}else if(!VIEWS[v])v="home";
+ app.innerHTML=isS?(sp?storyView(sp):'<section class="page"><a class="back" href="#stories">\u2190 Back to stories</a><h2>'+(LOADED?"Story not found":"Loading\u2026")+'</h2></section>'):VIEWS[v]();var cf=app.querySelector("#cf");if(cf)cf.onsubmit=send;if(!keep)window.scrollTo(0,0);
+ document.querySelectorAll("nav a[data-v]").forEach(function(a){a.classList.toggle("on",a.dataset.v===v||(a.dataset.v==="stories"&&(isS||!!{travel:1,hiking:1,food:1,hobbies:1}[v])))});
+ document.title=(isS?(sp?sp.title+" \u00b7 ":""):v==="home"?"":LABEL[v]?LABEL[v]+" · ":v==="about"?"About Me · ":"Get in Touch · ")+"the life of beabadoobeeth";
  var b=app.querySelectorAll("[data-f]");
  b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute("aria-pressed",y===x)});document.getElementById("plist").innerHTML=list(["stories","travel","hiking","food","hobbies"],x.dataset.f)}});
 }
 window.addEventListener("hashchange",function(){route()});route();
-fetch("data/posts.json").then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){if(Array.isArray(d)){POSTS=d;route(true)}}).catch(function(){});
+fetch("data/posts.json").then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){LOADED=true;if(Array.isArray(d))POSTS=d;route(true)}).catch(function(){LOADED=true;route(true)});
 fetch("data/site.json").then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){if(Array.isArray(d.bucket))BUCKET=d.bucket;route(true)}).catch(function(){});
 fetch("data/about.json").then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){if(d&&Array.isArray(d.sections)){ABOUT=d;route(true)}}).catch(function(){});
 </script>
