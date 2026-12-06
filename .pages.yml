@@ -21,11 +21,22 @@ content:
         label: Date
         type: date
       - name: image
-        label: Photo
+        label: Main photo (optional)
         type: image
       - name: text
         label: Story
         type: text
+      - name: photos
+        label: More photos with descriptions
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Photo
+            type: image
+          - name: caption
+            label: Description (shown below the photo)
+            type: text
   - name: site
     label: Bucket list
     type: file
