@@ -21,8 +21,11 @@ content:
         label: Date
         type: date
       - name: image
-        label: Main photo (optional)
+        label: Cover photo (shown below the title)
         type: image
+      - name: image_caption
+        label: Cover photo description (optional)
+        type: text
       - name: text
         label: Story
         type: text
@@ -34,6 +37,9 @@ content:
           - name: src
             label: Photo
             type: image
+          - name: after
+            label: Show after paragraph number (empty = at the end)
+            type: number
           - name: caption
             label: Description (shown below the photo)
             type: text
