@@ -115,7 +115,7 @@ function list(cats,filter,n){
  if(!r.length)return '<p class="empty">Nothing here yet. New posts will show up here.</p>';
  return r.map(postHTML).join("");
 }
-var W3F_KEY="";
+var W3F_KEY="e5ab0800-3eef-4592-95e0-efd38995b786";
 function cat(cats,title,lede){return '<section class="page"><h2>'+title+'</h2><p class="lede">'+lede+'</p><div class="posts">'+list(cats)+'</div></section>'}
 function send(e){e.preventDefault();var f=e.target,st=document.getElementById("cs");
  if(!W3F_KEY){st.textContent="The email connection isn’t set up yet, so this message was not sent.";return}
