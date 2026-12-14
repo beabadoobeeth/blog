@@ -8,6 +8,7 @@
     "photos": [
       {
         "src": "/images/blog_airport.JPG",
+        "after": 9,
         "caption": "This is me on my way to the bus station."
       },
       {
